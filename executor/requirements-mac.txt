@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+psutil
+pyautogui
+pyperclip
+playwright
+websockets
+requests
+Pillow
+openai
+python-docx
+openpyxl
+pypdf

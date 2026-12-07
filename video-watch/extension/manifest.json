@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Video Watch for AI",
+  "version": "0.1.0",
+  "description": "Streams the video in a tab to a local MCP server so an AI can watch it and pause, seek or rewind it.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabCapture", "offscreen", "scripting", "storage", "activeTab", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "sw.js" },
+  "action": { "default_title": "Video Watch: click to start/stop streaming this tab to the AI" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

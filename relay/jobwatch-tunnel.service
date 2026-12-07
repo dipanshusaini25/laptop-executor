@@ -1,0 +1,24 @@
+[Unit]
+Description=Job Watcher public tunnel (original hostname)
+After=network-online.target jobwatch-relay.service
+Wants=network-online.target
+Requires=jobwatch-relay.service
+
+[Service]
+Type=simple
+User=jobwatch-relay
+Group=jobwatch-relay
+EnvironmentFile=/opt/jobwatch-relay/ngrok.env
+ExecStart=/opt/jobwatch-relay/ngrok http 18791 --url=https://${JOBWATCH_DOMAIN} --log=stdout --log-format=logfmt
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/jobwatch-relay
+Environment=HOME=/opt/jobwatch-relay
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
